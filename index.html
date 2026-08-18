@@ -256,6 +256,8 @@
   animation: borderRunner 4s linear infinite;
 }
 
+
+
 /* Soft halo behind the runner */
 .term::after {
   content: "";
@@ -322,6 +324,58 @@
   object-position: center;
 
   border-radius: 4px;
+}
+
+
+.in-progress {
+  position: relative;
+  color: #00ff9c;
+  text-shadow:
+    0 0 5px rgba(0, 255, 156, 0.5),
+    0 0 15px rgba(0, 255, 156, 0.3);
+  animation: progressPulse 2s ease-in-out infinite;
+}
+
+.progress-dot {
+  display: inline-block;
+  width: 6px;
+  height: 6px;
+  margin-right: 6px;
+  border-radius: 50%;
+  background: #00ff9c;
+  box-shadow:
+    0 0 5px #00ff9c,
+    0 0 12px rgba(0, 255, 156, 0.7);
+  animation: dotPulse 1.5s ease-in-out infinite;
+}
+
+@keyframes progressPulse {
+  0%, 100% {
+    opacity: 0.75;
+    text-shadow:
+      0 0 5px rgba(0, 255, 156, 0.4),
+      0 0 12px rgba(0, 255, 156, 0.25);
+  }
+
+  50% {
+    opacity: 1;
+    text-shadow:
+      0 0 6px rgba(0, 255, 156, 0.8),
+      0 0 18px rgba(0, 255, 156, 0.6),
+      0 0 30px rgba(0, 255, 156, 0.3);
+  }
+}
+
+@keyframes dotPulse {
+  0%, 100% {
+    transform: scale(0.8);
+    opacity: 0.6;
+  }
+
+  50% {
+    transform: scale(1.3);
+    opacity: 1;
+  }
 }
   footer{
     padding:24px;text-align:center;font-family:var(--mono);font-size:12px;color:var(--muted);
@@ -583,7 +637,20 @@
         </div>
 
         <div class="proj-card" style="grid-column:1/-1;">
-          <div class="proj-tag">Personal Project · In Progress</div>
+          <div class="proj-tag">Personal Project - <span class="in-progress"><span class="progress-dot"></span>In Progress</span> </div>
+          <h3>Drone-Generated Interior Design </h3>
+          <div class="dates">6/2026 – present</div>
+          <p>Two-phase pipeline that generates interior design concepts from apartment layouts autonomously mapped by a simulated drone. Built a drone
+simulation using <strong>Gazebo</strong>, <strong>PX4</strong>, and <strong>ROS2</strong> for autonomous indoor flight and mapping, with <strong>RViz2</strong> for real-time visualization, producing a 2D
+occupancy map of the space. That map then feeds an application layer that generates interior design suggestions — furniture placement and
+spatial layout — based on the mapped room geometry.</p>
+          <div class="tags">
+            <span class="tag">React Native</span><span class="tag">FastAPI</span><span class="tag">PostgreSQL</span><span class="tag">Redis</span><span class="tag">Docker</span>
+            <span class="tag">Detectron2</span><span class="tag">HR-VITON</span><span class="tag">CIHP_PGN</span><span class="tag">MediaPipe</span><span class="tag">U²-Net</span>
+          </div>
+        </div>
+        <div class="proj-card" style="grid-column:1/-1;">
+          <div class="proj-tag">Personal Project </div>
           <h3>Virtual Try-On Platform</h3>
           <div class="dates">12/2025 – 3/2026</div>
           <p>Building a full-stack <strong>virtual try-on</strong> application that lets a user upload a photo of themselves and a garment, then generates a realistic image of them wearing it — end to end, from the React Native client down to the AI inference pipeline. The system is split into a clear front-end/back-end architecture: a <strong>React Native</strong> app for capturing and uploading images, a <strong>FastAPI</strong> backend that orchestrates the pipeline and exposes it as an API, <strong>PostgreSQL</strong> for persisting users and try-on history, and <strong>Redis</strong> for caching and queuing the compute-heavy inference jobs — all containerized with <strong>Docker</strong> for consistent local and deployed environments.</p>
@@ -663,7 +730,8 @@
         <p>Open to roles in machine learning, backend engineering, and DevOps/cloud infrastructure. If your team is building intelligent, scalable, and secure systems, I'd like to talk.</p>
         <div class="contact-links">
           <a class="btn ghost" href="mailto:karim.badreldeen1999@gmail.com">✉ karim.badreldeen1999@gmail.com</a>
-          <a class="btn ghost" href="tel:+4915222007986">☎ +49 15222007986</a>
+          <!-- <a class="btn ghost" href="tel:+4915222007986">☎ +49 15222007986</a> -->
+          <a class="btn ghost" href="tel:+201013001475">☎ +20 1013001475</a>
           <a class="btn ghost" href="https://github.com/kimo18" target="_blank" rel="noopener">⌥ GitHub</a>
           <a class="btn ghost" href="https://www.linkedin.com/in/karim-badreldeen18/" target="_blank" rel="noopener">in LinkedIn</a>
         </div>
